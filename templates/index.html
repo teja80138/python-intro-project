@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Python — Interactive Slide Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { pyBlue: '#3776AB', pyBlueLight: '#4B8BBE', pyYellow: '#FFD43B', slateDark: '#0f172a' },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .bg-glow-blue { position: fixed; width: 55vw; height: 55vw; max-width: 720px; max-height: 720px; border-radius: 9999px; background: radial-gradient(circle, rgba(55,118,171,0.22) 0%, rgba(15,23,42,0) 70%); top: -15%; left: -10%; pointer-events: none; z-index: 0; filter: blur(40px); }
+    .bg-glow-yellow { position: fixed; width: 48vw; height: 48vw; max-width: 640px; max-height: 640px; border-radius: 9999px; background: radial-gradient(circle, rgba(255,212,59,0.14) 0%, rgba(15,23,42,0) 70%); bottom: -15%; right: -10%; pointer-events: none; z-index: 0; filter: blur(50px); }
+    .bg-grid { position: fixed; inset: 0; background-image: linear-gradient(to right, rgba(148,163,184,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.04) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: 0; }
+    .glass-card { background: rgba(30,41,59,0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(148,163,184,0.14); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.55); }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.985); transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1), visibility 0.45s; overflow-y: auto; padding: 4.5rem 2rem 6.5rem; display: flex; align-items: center; justify-content: center; }
+    .slide.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); z-index: 10; }
+    .code-window { background: rgba(11,17,32,0.92); border: 1px solid rgba(148,163,184,0.18); box-shadow: 0 24px 48px -18px rgba(0,0,0,0.65); }
+    .tok-kw { color: #c084fc; font-weight: 500; } .tok-fn { color: #60a5fa; } .tok-str { color: #86efac; } .tok-num { color: #fdba74; } .tok-bool { color: #f472b6; font-weight: 500; } .tok-cmt { color: #64748b; font-style: italic; } .tok-op { color: #38bdf8; }
+    .console-output { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.35s ease, padding 0.35s ease; }
+    .console-output.open { max-height: 320px; opacity: 1; padding-top: 0.875rem; padding-bottom: 0.875rem; }
+  </style>
+</head>
+<body class="min-h-screen w-full relative">
+  <div class="bg-glow-blue"></div><div class="bg-glow-yellow"></div><div class="bg-grid"></div>
+  <header class="fixed top-0 inset-x-0 z-30 flex items-center justify-between px-6 py-4 pointer-events-none">
+    <div class="pointer-events-auto glass-card px-3.5 py-2 rounded-full text-sm font-semibold">Python 101</div>
+    <div id="slideCounter" class="pointer-events-auto glass-card px-3.5 py-2 rounded-full font-mono text-sm font-semibold text-pyYellow">01 / 06</div>
+  </header>
+
+  <main id="deck" class="relative w-full h-screen overflow-hidden z-10">
+    <!-- Slide 1 -->
+    <section class="slide active" data-slide="0">
+      <div class="max-w-4xl text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pyBlue/20 border border-pyBlue/40 text-pyBlueLight text-sm mb-6">Interactive Beginner Keynote</div>
+        <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-5">Introduction to <span class="bg-gradient-to-r from-[#4B8BBE] via-[#7dd3fc] to-[#FFD43B] bg-clip-text text-transparent">Python</span></h1>
+        <p class="text-lg text-slate-300 mb-8">From Zero to Basic Codes — served with Flask & ready for cloud deployment.</p>
+        <button onclick="goToSlide(1)" class="px-7 py-3.5 rounded-xl bg-pyBlue hover:bg-pyBlueLight text-white font-semibold shadow-lg transition">Start Presentation →</button>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-slide="1">
+      <div class="max-w-5xl w-full">
+        <h2 class="text-4xl font-bold mb-6">Hello, World! (<a href="/examples/hello.py" class="text-pyYellow text-lg underline">hello.py</a>)</h2>
+        <div class="code-window rounded-2xl overflow-hidden">
+          <div class="flex justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-300">hello.py</span>
+            <button onclick="runCode('out-hello')" class="text-xs px-3 py-1 rounded bg-emerald-600 text-white font-semibold">▶ Run</button>
+          </div>
+          <pre class="p-6 font-mono text-base"><code><span class="tok-cmt"># Your very first Python program!</span>
+<span class="tok-fn">print</span>(<span class="tok-str">"Hello, World!"</span>)</code></pre>
+          <div id="out-hello" class="console-output bg-black/50 border-t border-slate-800 px-6 font-mono text-emerald-300">Hello, World!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-slide="2">
+      <div class="max-w-5xl w-full">
+        <h2 class="text-4xl font-bold mb-6">Variables & Data Types (<a href="/examples/variables.py" class="text-pyYellow text-lg underline">variables.py</a>)</h2>
+        <div class="code-window rounded-2xl overflow-hidden">
+          <div class="flex justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-300">variables.py</span>
+            <button onclick="runCode('out-vars')" class="text-xs px-3 py-1 rounded bg-emerald-600 text-white font-semibold">▶ Run</button>
+          </div>
+          <pre class="p-6 font-mono text-sm"><code>name = <span class="tok-str">"Aarav"</span>
+age = <span class="tok-num">21</span>
+gpa = <span class="tok-num">3.95</span>
+is_student = <span class="tok-bool">True</span>
+
+<span class="tok-fn">print</span>(name, <span class="tok-fn">type</span>(name))
+<span class="tok-fn">print</span>(age, <span class="tok-fn">type</span>(age))
+<span class="tok-fn">print</span>(gpa, <span class="tok-fn">type</span>(gpa))
+<span class="tok-fn">print</span>(is_student, <span class="tok-fn">type</span>(is_student))</code></pre>
+          <div id="out-vars" class="console-output bg-black/50 border-t border-slate-800 px-6 font-mono text-emerald-300 text-sm">
+            Aarav &lt;class 'str'&gt;<br/>21 &lt;class 'int'&gt;<br/>3.95 &lt;class 'float'&gt;<br/>True &lt;class 'bool'&gt;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-slide="3">
+      <div class="max-w-5xl w-full">
+        <h2 class="text-4xl font-bold mb-6">Conditional Statements (<a href="/examples/grade_checker.py" class="text-pyYellow text-lg underline">grade_checker.py</a>)</h2>
+        <div class="code-window rounded-2xl overflow-hidden">
+          <div class="flex justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-300">grade_checker.py</span>
+            <button onclick="runCode('out-cond')" class="text-xs px-3 py-1 rounded bg-emerald-600 text-white font-semibold">▶ Run</button>
+          </div>
+          <pre class="p-6 font-mono text-sm"><code>score = <span class="tok-num">85</span>
+<span class="tok-kw">if</span> score <span class="tok-op">&gt;=</span> <span class="tok-num">90</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"Grade: A (Excellent!)"</span>)
+<span class="tok-kw">elif</span> score <span class="tok-op">&gt;=</span> <span class="tok-num">75</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"Grade: B (Great job!)"</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-fn">print</span>(<span class="tok-str">"Grade: C (Keep practicing!)"</span>)</code></pre>
+          <div id="out-cond" class="console-output bg-black/50 border-t border-slate-800 px-6 font-mono text-emerald-300 text-sm">Grade: B (Great job!)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-slide="4">
+      <div class="max-w-5xl w-full">
+        <h2 class="text-4xl font-bold mb-6">Loops (<a href="/examples/for_loop.py" class="text-pyYellow text-lg underline">for_loop.py</a> / <a href="/examples/while_loop.py" class="text-pyYellow text-lg underline">while_loop.py</a>)</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="code-window rounded-2xl overflow-hidden">
+            <div class="flex justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+              <span class="font-mono text-xs text-slate-300">for_loop.py</span>
+              <button onclick="runCode('out-for')" class="text-xs px-3 py-1 rounded bg-emerald-600 text-white font-semibold">▶ Run</button>
+            </div>
+            <pre class="p-5 font-mono text-sm"><code><span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">5</span>):
+    <span class="tok-fn">print</span>(<span class="tok-str">f"Step {i}"</span>)</code></pre>
+            <div id="out-for" class="console-output bg-black/50 border-t border-slate-800 px-5 font-mono text-emerald-300 text-sm">Step 1<br/>Step 2<br/>Step 3<br/>Step 4</div>
+          </div>
+          <div class="code-window rounded-2xl overflow-hidden">
+            <div class="flex justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+              <span class="font-mono text-xs text-slate-300">while_loop.py</span>
+              <button onclick="runCode('out-while')" class="text-xs px-3 py-1 rounded bg-emerald-600 text-white font-semibold">▶ Run</button>
+            </div>
+            <pre class="p-5 font-mono text-sm"><code>count = <span class="tok-num">3</span>
+<span class="tok-kw">while</span> count <span class="tok-op">&gt;</span> <span class="tok-num">0</span>:
+    <span class="tok-fn">print</span>(count)
+    count <span class="tok-op">-=</span> <span class="tok-num">1</span>
+<span class="tok-fn">print</span>(<span class="tok-str">"Liftoff!"</span>)</code></pre>
+            <div id="out-while" class="console-output bg-black/50 border-t border-slate-800 px-5 font-mono text-emerald-300 text-sm">3<br/>2<br/>1<br/>Liftoff!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-slide="5">
+      <div class="max-w-5xl w-full">
+        <h2 class="text-4xl font-bold mb-6">Functions & Lists (<a href="/examples/functions_lists.py" class="text-pyYellow text-lg underline">functions_lists.py</a>)</h2>
+        <div class="code-window rounded-2xl overflow-hidden">
+          <div class="flex justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+            <span class="font-mono text-xs text-slate-300">functions_lists.py</span>
+            <button onclick="runCode('out-func')" class="text-xs px-3 py-1 rounded bg-emerald-600 text-white font-semibold">▶ Run</button>
+          </div>
+          <pre class="p-6 font-mono text-sm"><code><span class="tok-kw">def</span> <span class="tok-fn">greet_all</span>(names):
+    <span class="tok-kw">for</span> name <span class="tok-kw">in</span> names:
+        <span class="tok-fn">print</span>(<span class="tok-str">f"Hello, {name}! Welcome to Python."</span>)
+
+learners = [<span class="tok-str">"Maya"</span>, <span class="tok-str">"Liam"</span>, <span class="tok-str">"Zara"</span>]
+<span class="tok-fn">greet_all</span>(learners)</code></pre>
+          <div id="out-func" class="console-output bg-black/50 border-t border-slate-800 px-6 font-mono text-emerald-300 text-sm">
+            Hello, Maya! Welcome to Python.<br/>Hello, Liam! Welcome to Python.<br/>Hello, Zara! Welcome to Python.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fixed bottom-0 inset-x-0 z-30 pb-4 px-6">
+    <div class="max-w-xl mx-auto glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between">
+      <button id="prevBtn" onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm">← Prev</button>
+      <span id="dots" class="flex gap-2"></span>
+      <button id="nextBtn" onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-pyBlue hover:bg-pyBlueLight text-sm font-semibold">Next →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slideCounter');
+    let current = 0;
+    function goToSlide(i) {
+      if (i < 0 || i >= slides.length) return;
+      current = i;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+      counter.textContent = `${String(current + 1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+    }
+    function nextSlide() { goToSlide(current + 1); }
+    function prevSlide() { goToSlide(current - 1); }
+    function runCode(id) { document.getElementById(id)?.classList.toggle('open'); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+  </script>
+</body>
+</html>
