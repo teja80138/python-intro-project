@@ -2,6 +2,14 @@
 
 A complete, ready-to-deploy **Flask** web application serving the interactive **Introduction to Python** slide deck along with standalone runnable Python example scripts.
 
+## Project Walkthrough
+
+<video src="https://github.com/teja80138/python-intro-project/raw/refs/heads/main/walkthrough/python-intro-walkthrough.webm" controls width="100%">
+  Your browser cannot play the embedded video. <a href="walkthrough/python-intro-walkthrough.webm">Open the walkthrough video.</a>
+</video>
+
+[Open or download the video](walkthrough/python-intro-walkthrough.webm) · [Walkthrough guide](WALKTHROUGH.md)
+
 ## Project Structure
 
 ```text
