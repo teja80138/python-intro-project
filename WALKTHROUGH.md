@@ -2,9 +2,7 @@
 
 This short recording shows the live Introduction to Python presentation, runs example code in the slide deck, and navigates to the functions-and-lists lesson.
 
-<video src="https://github.com/teja80138/python-intro-project/raw/refs/heads/main/walkthrough/python-intro-walkthrough.webm" controls width="100%">
-  Your browser cannot play the embedded video. <a href="walkthrough/python-intro-walkthrough.webm">Open the walkthrough video.</a>
-</video>
+[![Watch the Python presentation walkthrough](walkthrough/python-intro-preview.png)](walkthrough/python-intro-walkthrough.webm)
 
 [Open or download the video](walkthrough/python-intro-walkthrough.webm)
 
